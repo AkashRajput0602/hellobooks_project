@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hellobooks AI Restaurant Dashboard</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+<h2 class="logo">🍽 Hellobooks AI</h2>
+
+<ul>
+<li onclick="showPage('dashboard')">📊 Dashboard</li>
+<li onclick="showPage('sales')">📈 Sales Analytics</li>
+<li onclick="showPage('inventory')">📦 Inventory</li>
+<li onclick="showPage('ai')">🤖 AI Assistant</li>
+</ul>
+
+</div>
+
+
+<!-- Main Content -->
+<div class="content">
+
+<section id="dashboard" class="page active">
+
+<h1>Restaurant Financial Dashboard</h1>
+
+<div class="cards">
+
+ <div class="card">
+<h3>Simulate Order</h3>
+
+<select id="dish">
+
+<option value="250">Biryani ₹250</option>
+<option value="150">Burger ₹150</option>
+<option value="120">Pizza ₹120</option>
+
+</select>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>   
+
+<div class="card">
+<h3>Today's Revenue</h3>
+<p>₹52,430</p>
+</div>
+
+<div class="card">
+<h3>Orders Today</h3>
+<p>186</p>
+</div>
+
+<div class="card">
+<h3>Top Dish</h3>
+<p>Biryani</p>
+</div>
+
+<div class="card alert">
+<h3>Inventory Alert</h3>
+<p>Tomatoes low stock</p>
+</div>
+
+<div class="card">
+<h3>Predicted Weekend Revenue</h3>
+<p id="prediction">₹65,000</p>
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="sales" class="page">
+
+<h1>Sales Analytics</h1>
+
+<div class="chartBox">
+<canvas id="salesChart"></canvas>
+</div>
+
+</section>
+
+
+
+<section id="inventory" class="page">
+
+<h1>Ingredient Inventory</h1>
+
+<div class="tableBox">
+
+<table>
+
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Stock</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Tomatoes</td>
+<td>5 kg</td>
+<td class="low">Low</td>
+</tr>
+
+<tr>
+<td>Rice</td>
+<td>25 kg</td>
+<td class="good">Good</td>
+</tr>
+
+<tr>
+<td>Chicken</td>
+<td>10 kg</td>
+<td class="medium">Medium</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+
+<section id="ai" class="page">
+
+<h1>AI Accounting Assistant</h1>
+
+<div class="aiBox">
+<button onclick="startVoice()">🎤 Voice Command</button>
+
+<p>Try commands:</p>
+
+<ul>
+<li>Add ₹3000 vegetables expense</li>
+<li>Show weekly revenue</li>
+<li>Generate tax report</li>
+</ul>
+
+<input id="aiInput" placeholder="Ask AI something...">
+
+<button onclick="runAI()">Submit</button>
+
+<button onclick="generateReport()">Generate AI Report</button>
+
+<p id="aiOutput"></p>
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
